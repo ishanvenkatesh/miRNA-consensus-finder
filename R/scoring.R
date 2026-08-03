@@ -1,0 +1,1 @@
+#calculates scores from normalized functions
