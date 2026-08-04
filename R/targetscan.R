@@ -14,11 +14,11 @@ get_targetscan <- function(gene) {
   gene <- toupper(gene)
   
   df <- targetscan_data %>%
-    filter(`Gene Symbol` == gene)
+    filter(`Gene Symbol` == gene) %>%
     select(
-      `Gene symbols`,
+      `Gene Symbol`,
       `miRNA family`,
-      `Representative`,
+      `Representative miRNA`,
       `Cumulative weighted context++ score`,
       `Aggregate PCT`,
       `Total context++ score`,
@@ -26,6 +26,18 @@ get_targetscan <- function(gene) {
       `Number of conserved 8mer sites`,
       `Number of conserved 7mer-m8 sites`,
       `Number of conserved 7mer-1a sites`
+    ) %>%
+    rename(
+      gene = `Gene Symbol`,
+      mirna_family = `miRNA family`,
+      representative_mirna = `Representative miRNA`,
+      weighted_context = `Cumulative weighted context++ score`,
+      aggregate_pct = `Aggregate PCT`,
+      total_context = `Total context++ score`,
+      conserved_sites = `Total num conserved sites`,
+      conserved_8mer = `Number of conserved 8mer sites`,
+      conserved_7mer_m8 = `Number of conserved 7mer-m8 sites`,
+      conserved_7mer_1a = `Number of conserved 7mer-1a sites`
     )
           
   return(df)
