@@ -15,11 +15,3 @@ score_targetscan <- function(df){
   return(df)
   
 }
-
-
-test_df <- data.frame(
-  weighted_context_norm = c(1.0, 0.5, 0.0),
-  aggregate_pct_norm = c(0.9, 0.8, 0.2)
-)
-
-score_targetscan(test_df)
