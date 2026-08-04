@@ -1,12 +1,31 @@
 source("R/targetscan.R")
+source("R/diana.R")
 source("R/normalization.R")
 source("R/scoring.R")
+source("R/integration.R")
 
-pten <- get_targetscan("PTEN")
+#--------------------------
+# TargetScan
+#--------------------------
 
-pten_norm <- normalize_targetscan(pten)
+pten_targetscan <- get_targetscan("PTEN")
+pten_targetscan <- normalize_targetscan(pten_targetscan)
+pten_targetscan <- score_targetscan(pten_targetscan)
 
-pten <- score_targetscan(pten_norm)
+#--------------------------
+# DIANA
+#--------------------------
 
-View(pten)
+pten_diana <- get_diana("PTEN")
+pten_diana <- score_diana(pten_diana)
 
+View(pten_targetscan)
+View(pten_diana)
+
+
+combined <- combine_predictions(
+  pten_targetscan,
+  pten_diana
+)
+
+View(combined)

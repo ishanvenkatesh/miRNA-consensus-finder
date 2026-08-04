@@ -10,8 +10,19 @@ score_targetscan <- function(df){
       targetscan_score =
         CONTEXT_WEIGHT * weighted_context_norm +
         PCT_WEIGHT * aggregate_pct_norm
-    )
+    ) %>%
+    dplyr::arrange(desc(targetscan_score))
   
   return(df)
+  
+}
+
+score_diana <- function(df){
+  
+  df %>%
+    mutate(
+      diana_score = interaction_score
+    ) %>%
+    dplyr::arrange(desc(diana_score))
   
 }

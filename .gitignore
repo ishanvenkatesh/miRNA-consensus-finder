@@ -2,3 +2,8 @@
 .Rhistory
 .RData
 .Ruserdata
+# Large datasets
+data/
+data/interactions_human.microT.mirbase.txt
+data/Homo_sapiens.gene_info
+data/Summary_Counts.default_predictions.txt
